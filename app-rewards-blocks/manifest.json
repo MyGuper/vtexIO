@@ -1,13 +1,14 @@
 {
-  "vendor": "everestfcbr",
+  "vendor": "guper",
   "name": "rewards",
-  "version": "0.0.4",
-  "title": "Loyalty Rewards Widgets",
-  "description": "",
+  "version": "0.1.0",
+  "title": "Guper Loyalty Rewards",
+  "description": "Blocos de vitrine do cashback Guper: valor no PDP, barra de topo e widget de saldo.",
   "builders": {
     "react": "3.x",
     "node": "7.x",
-    "store": "0.x"
+    "store": "0.x",
+    "messages": "1.x"
   },
   "dependencies": {
     "vtex.session-client": "1.x",
@@ -20,14 +21,7 @@
     {
       "name": "outbound-access",
       "attrs": {
-        "host": "everest.myguper.com",
-        "path": "/api/*"
-      }
-    },
-    {
-      "name": "outbound-access",
-      "attrs": {
-        "host": "cloe.myguper.com",
+        "host": "CHANGEME.myguper.com",
         "path": "/api/*"
       }
     },
@@ -39,5 +33,48 @@
       }
     }
   ],
+  "settingsSchema": {
+    "title": "Guper Loyalty Rewards",
+    "type": "object",
+    "properties": {
+      "guperHost": {
+        "title": "Host da Guper",
+        "description": "Sem https. Ex.: impuls.myguper.com. Precisa ser igual ao host declarado na policy outbound-access do manifest.json.",
+        "type": "string"
+      },
+      "apiKey": {
+        "title": "API Key",
+        "description": "Credencial da organizacao na Guper.",
+        "type": "string"
+      },
+      "apiToken": {
+        "title": "API Token",
+        "description": "Credencial da organizacao na Guper.",
+        "type": "string"
+      },
+      "organizationInterface": {
+        "title": "Interface",
+        "description": "Nome da interface da organizacao na Guper. Ex.: b2cimpulsmx.",
+        "type": "string"
+      },
+      "storeId": {
+        "title": "Store ID",
+        "description": "refId da loja de e-commerce na Guper.",
+        "type": "string",
+        "default": "1"
+      },
+      "formId": {
+        "title": "ID do formulario (Data Capture)",
+        "description": "Opcional. Necessario apenas para a aba de perfil do widget.",
+        "type": "string"
+      },
+      "formSource": {
+        "title": "Origem do formulario (Data Capture)",
+        "description": "Opcional. Padrao: vtex.",
+        "type": "string",
+        "default": "vtex"
+      }
+    }
+  },
   "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
 }

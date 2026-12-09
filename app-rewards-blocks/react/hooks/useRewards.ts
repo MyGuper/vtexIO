@@ -20,7 +20,6 @@ async function getForm() {
 }
 
 async function postForm(data : any,submissionKey: string) {
-  console.log("data",data)
   const response = await fetch('/_v/postForm', {
     method: 'POST',
     headers: {
