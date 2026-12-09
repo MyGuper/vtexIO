@@ -1,0 +1,5 @@
+{
+  "store/rewards.cashback.pdp": "Earn {value} in cashback",
+  "store/rewards.topbar.balance": "My cashback: {value}",
+  "store/rewards.topbar.balanceLong": "My cashback balance: {value}"
+}

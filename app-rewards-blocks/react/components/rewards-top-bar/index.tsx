@@ -1,13 +1,16 @@
 import React from "react";
 
+import { useIntl } from 'react-intl'
 import { useRenderSession } from 'vtex.session-client';
 
+import { useMoney } from "../../hooks/useMoney";
 import { useRewards } from "../../hooks/useRewards";
 
 import styles from "./styles.css";
 
 export default function RewardsTopBar({typeHeader}: {typeHeader: string}) {
-  console.log("typeHeader",typeHeader)
+  const intl = useIntl()
+  const formatMoney = useMoney()
   const { data } = useRewards()
   const { session } = useRenderSession() as any
 
@@ -18,16 +21,10 @@ export default function RewardsTopBar({typeHeader}: {typeHeader: string}) {
     return <></>;
   }
 
-  const formattedTotal = new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: 'MXN',
-    minimumFractionDigits: 2,
-  }).format((total || 0) / 100);
-
-  const message = typeHeader
-    ? `Mi Cashback: ${formattedTotal}`
-    : `Mi Saldo Cashback: ${formattedTotal}`;
-
+  const message = intl.formatMessage(
+    { id: typeHeader ? 'store/rewards.topbar.balance' : 'store/rewards.topbar.balanceLong' },
+    { value: formatMoney(total || 0) }
+  );
 
   return (
     <div className={ typeHeader ? styles.topBarContainerHeader : styles.topBarContainer}>

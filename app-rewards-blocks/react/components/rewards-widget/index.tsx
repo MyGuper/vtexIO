@@ -19,7 +19,6 @@ function RewardsPopup({ isOpen, onClose }: { isOpen: boolean, onClose: () => voi
 
     const [activeTab, setActiveTab] = useState("cashback");
   const { data: formData } = useForm();
-  console.log("formData",formData)
   const { session } = useRenderSession() as any
   const { data } = useRewards()
 

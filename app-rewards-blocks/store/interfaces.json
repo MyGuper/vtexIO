@@ -7,8 +7,5 @@
   },
   "cashback": {
     "component": "cashback"
-  },
-  "RewardsEverest":{
-    "component": "RewardsEverest"
   }
 }
